@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `matchQuery` no longer treats a claims path element that names an `Object.prototype` member (`constructor`, `__proto__`, `toString`, …) as present when the credential does not have that key. Claim path resolution now selects own keys only, as OpenID4VP 1.0 §7.1.1 requires. Before, a query for such a claim matched a credential that lacked it.
+
 ## [0.3.0] — 2026-10-21
 
 ### Changed (BREAKING)
