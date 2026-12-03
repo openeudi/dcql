@@ -57,6 +57,36 @@ describe('resolveClaimPath', () => {
         const r = resolveClaimPath({ data: { key: 'value' } }, ['data', 0]);
         expect(r.found).toBe(false);
     });
+
+    // OpenID4VP 1.0 §7.1.1: a string component selects "the element in the respective key".
+    // A property inherited from Object.prototype is not a key of the claims object.
+    it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf'])(
+        'returns not-found for the inherited property %s',
+        (name) => {
+            expect(resolveClaimPath({}, [name])).toEqual({ found: false, values: [] });
+        }
+    );
+
+    it('returns not-found for an inherited property below the top level', () => {
+        const r = resolveClaimPath({ address: { city: 'Berlin' } }, ['address', 'constructor']);
+        expect(r).toEqual({ found: false, values: [] });
+    });
+
+    it('returns not-found for an inherited property under a wildcard', () => {
+        const r = resolveClaimPath({ addresses: [{ city: 'Berlin' }] }, ['addresses', null, 'toString']);
+        expect(r.found).toBe(false);
+    });
+
+    it('resolves an own key that shares a name with an Object.prototype property', () => {
+        const claims = JSON.parse('{"constructor":"x","__proto__":"y"}') as Record<string, unknown>;
+        expect(resolveClaimPath(claims, ['constructor'])).toEqual({ found: true, values: ['x'] });
+        expect(resolveClaimPath(claims, ['__proto__'])).toEqual({ found: true, values: ['y'] });
+    });
+
+    it('resolves keys of a null-prototype object', () => {
+        const claims = Object.assign(Object.create(null) as Record<string, unknown>, { family_name: 'Doe' });
+        expect(resolveClaimPath(claims, ['family_name'])).toEqual({ found: true, values: ['Doe'] });
+    });
 });
 
 describe('matchClaimValue', () => {
