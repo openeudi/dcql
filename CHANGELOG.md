@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] — 2026-12-03
+
 ### Fixed
 
 - `matchQuery` no longer treats a claims path element that names an `Object.prototype` member (`constructor`, `__proto__`, `toString`, …) as present when the credential does not have that key. Claim path resolution now selects own keys only, as OpenID4VP 1.0 §7.1.1 requires. Before, a query for such a claim matched a credential that lacked it.
@@ -51,6 +53,14 @@ All breaking changes are confined to `validateQuery`, which now rejects queries 
 - CI runs type check, tests and build on Node 22 and 24 (was Node 20, end of life since 2026-04-30).
 - Test fixtures carry `meta`, and the mdoc spec example uses `[namespace, element]` paths.
 
+## [0.2.1] — 2026-12-03
+
+Maintenance release from `release/0.2.x`, for dependents on `^0.2.0`.
+
+### Fixed
+
+- `matchQuery` no longer treats a claims path element that names an `Object.prototype` member (`constructor`, `__proto__`, `toString`, …) as present when the credential does not have that key. Claim path resolution now selects own keys only, as OpenID4VP 1.0 §7.1.1 requires. Before, a query for such a claim matched a credential that lacked it.
+
 ## [0.2.0] — 2026-04-24
 
 ### Changed (BREAKING)
@@ -78,6 +88,9 @@ All breaking changes are confined to `validateQuery`, which now rejects queries 
 - Interop test vectors from OpenID4VP 1.0 spec and the OpenWallet Foundation Animo reference suite.
 - Coverage enforcement at ≥95% lines / ≥90% branches.
 
+[0.3.1]: https://github.com/openeudi/dcql/releases/tag/v0.3.1
+[0.3.0]: https://github.com/openeudi/dcql/releases/tag/v0.3.0
+[0.2.1]: https://github.com/openeudi/dcql/releases/tag/v0.2.1
 [0.2.0]: https://github.com/openeudi/dcql/releases/tag/v0.2.0
 [0.1.1]: https://github.com/openeudi/dcql/releases/tag/v0.1.1
 [0.1.0]: https://github.com/openeudi/dcql/releases/tag/v0.1.0
