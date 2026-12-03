@@ -14,7 +14,8 @@ export function resolveClaimPath(claims: Record<string, unknown>, path: Array<st
             } else if (typeof segment === 'string') {
                 if (typeof node === 'object' && node !== null && !Array.isArray(node)) {
                     const rec = node as Record<string, unknown>;
-                    if (segment in rec) next.push(rec[segment]);
+                    // Own keys only (OpenID4VP 1.0 §7.1.1): `in` would also match Object.prototype members.
+                    if (Object.hasOwn(rec, segment)) next.push(rec[segment]);
                 }
             } else {
                 if (Array.isArray(node) && segment >= 0 && segment < node.length) {
