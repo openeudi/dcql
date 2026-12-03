@@ -63,6 +63,23 @@ describe('matchQuery — simple cases', () => {
         expect(r.unmatched[0]?.detail).toBe('/missing_field');
     });
 
+    it('reports missing_claims when the path names a property inherited from Object.prototype', () => {
+        const q: DcqlQuery = {
+            credentials: [
+                {
+                    id: 'c1',
+                    format: 'dc+sd-jwt',
+                    claims: [{ path: ['constructor'] }],
+                },
+            ],
+        };
+        const r = matchQuery(q, [pid]);
+        expect(r.satisfied).toBe(false);
+        expect(r.matches).toHaveLength(0);
+        expect(r.unmatched[0]?.reason).toBe('missing_claims');
+        expect(r.unmatched[0]?.detail).toBe('/constructor');
+    });
+
     it('reports value_mismatch when claim present but values filter excludes', () => {
         // `pid` has family_name: 'Doe'. Query demands family_name in ['Smith'] → excluded.
         const q: DcqlQuery = {
