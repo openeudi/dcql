@@ -4,9 +4,11 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x   | Yes       |
+| 0.3.x   | Yes       |
+| 0.2.x   | Security fixes only |
+| 0.1.x   | No        |
 
-Only the latest release receives security updates.
+Security fixes go to the latest minor release and to 0.2.x.
 
 ## Reporting a Vulnerability
 
