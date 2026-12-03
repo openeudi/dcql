@@ -29,10 +29,13 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
-      - run: npm publish --access public --provenance
+      # Maintenance line: publish under the release-0.2 dist-tag so `latest`
+      # keeps pointing at the newest minor (0.3.x and later).
+      - run: npm publish --access public --provenance --tag release-0.2
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3.0.0
         with:
           generate_release_notes: true
+          make_latest: false
 
